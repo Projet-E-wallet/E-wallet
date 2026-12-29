@@ -8,7 +8,7 @@ public class User {
     public User() {
     }
 
-    public User(Long id, String nom, String telephone, String motDePasse) {
+    public User(Long id, String fullName, String email, String passwordhasrole) {
         this.id = id;
         this.nom = nom;
         this.telephone = telephone;
@@ -23,27 +23,27 @@ public class User {
         this.id = id;
     }
 
-    public String getNom() {
-        return nom;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public void setFullName(String nom) {
+        this.fullName = fullName;
     }
 
-    public String getTelephone() {
-        return telephone;
+    public String getEmail () {
+        return email;
     }
 
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
+    public void Email(String telephone) {
+        this.email = email;
     }
 
-    public String getMotDePasse() {
-        return motDePasse;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
+    public void setPassword(String motDePasse) {
+        this.PasswordHashrole = passwordHash;
     }
 }
