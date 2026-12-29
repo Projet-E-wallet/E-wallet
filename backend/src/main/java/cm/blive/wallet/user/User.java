@@ -2,18 +2,18 @@ package cm.blive.wallet.user
 public class User {
 
     private Long id;
-    private String nom;
-    private String telephone;
-    private String motDePasse;
+    private String fullName;
+    private String email;
+    private String passwordHasshrole;
 
     public User() {
     }
 
     public User(Long id, String fullName, String email, String passwordhasrole) {
         this.id = id;
-        this.nom = nom;
-        this.telephone = telephone;
-        this.motDePasse = motDePasse;
+        this.fullName = fullName;
+        this.email = email ;
+        this.passwordHashrole = passwordHashrole;
     }
 
     public Long getId() {
@@ -41,10 +41,10 @@ public class User {
     }
 
     public String getPasswordHash() {
-        return passwordHash;
+        return passwordHashrole;
     }
 
     public void setPassword(String motDePasse) {
-        this.PasswordHashrole = passwordHash;
+        this.PasswordHashrole = passwordHashrole;
     }
 }
