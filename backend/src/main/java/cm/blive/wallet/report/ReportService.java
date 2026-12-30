@@ -85,7 +85,7 @@ public class ReportService {
         for (Operation o : operations) {
             LocalDate day = o.createdAt().toLocalDate();
 
-            if (!"COMPLETED".equals(o.status())
+            if (!"VALIDEE".equals(o.status())
                 || day.isBefore(from)
                 || day.isAfter(to)) {
                 continue;
