@@ -9,7 +9,7 @@ public class User {
     public User() {
     }
 
-    public User(Long id, String fullName, String email, String passwordhasrole) {
+    public User(Long id, String fullName, String email, String passwordHash, String role) {
         this.id = id;
         this.fullName = fullName;
         this.email = email ;
@@ -32,7 +32,7 @@ public class User {
         this.fullName = fullName;
     }
 
-    public String getEmail () {
+    public String getemail () {
         return email;
     }
 
@@ -40,11 +40,16 @@ public class User {
         this.email = email;
     }
 
-    public String getPasswordHash() {
+    public String getpasswordHash() {
         return passwordHashrole;
     }
 
-    public void setPassword(String motDePasse) {
-        this.PasswordHashrole = passwordHashrole;
+    public void setPasswordHash(String passwordHash) {
+        this.PasswordHash = passwordHash;
     }
+    public String getrot() {
+        return rote;
+    }
+    public void setRot(String rote) {
+        this.rote = rote;
 }
