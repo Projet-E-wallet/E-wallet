@@ -4,16 +4,17 @@ public class User {
     private Long id;
     private String fullName;
     private String email;
-    private String passwordHasshrole;
+    private String passwordHash;
+    private String role;
 
     public User() {
     }
-
-    public User(Long id, String fullName, String email, String passwordHash, String role) {
+    public User (Long id, String fullName, String email, String passwordHash, String role) {
         this.id = id;
         this.fullName = fullName;
         this.email = email ;
-        this.passwordHashrole = passwordHashrole;
+        this.passwordHash = passwordHash;
+        this.role = role;
     }
 
     public Long getId() {
@@ -28,28 +29,29 @@ public class User {
         return fullName;
     }
 
-    public void setFullName(String nom) {
+    public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
-    public String getemail () {
+    public String getEmail () {
         return email;
     }
 
-    public void Email(String telephone) {
+    public void setEmail(String email) {
         this.email = email;
     }
 
-    public String getpasswordHash() {
-        return passwordHashrole;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
     public void setPasswordHash(String passwordHash) {
-        this.PasswordHash = passwordHash;
+        this.passwordHash = passwordHash;
     }
-    public String getrot() {
-        return rote;
+    public String getRole() {
+        return role;
     }
-    public void setRot(String rote) {
-        this.rote = rote;
+    public void setRole(String role) {
+        this.role = role;
+}
 }
