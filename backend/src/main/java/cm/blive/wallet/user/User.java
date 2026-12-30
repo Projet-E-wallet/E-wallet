@@ -1,4 +1,4 @@
-package cm.blive.wallet.user
+package cm.blive.wallet.user;
 public class User {
 
     private Long id;
