@@ -1,3 +1,6 @@
+-- Donnees de demo. A executer apres 00-tables.sql, sur une base vide.
+-- Les pourcentages sont des fractions : 0.025 = 2,5 %
+
 insert into currencies (code, name) values
 ('XAF','Franc CFA'), ('USD','Dollar'),
 ('EUR','Euro'), ('NGN','Naira');
@@ -27,9 +30,10 @@ from d a cross join d b
 where a.code <> b.code;
 
 insert into settings (name, value) values
-('fee_rate', 0.035),
-('tax_rate', 0.1925),
-('commission_rate', 0.02);
+('fee_percent', 0.025),
+('fee_fixed_xaf', 100),
+('tax_percent', 0.1925),
+('commission_percent', 0.01);
 
 insert into transactions (sender_id, receiver_id, source_currency,
   target_currency, amount, fee, tax, total_paid, received_amount,
