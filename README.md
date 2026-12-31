@@ -1,79 +1,24 @@
-<br>
-<br>
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0EA5E9,50:8B5CF6,100:EC4899&height=250&section=header&text=E-WALLET&fontSize=72&fontColor=ffffff&animation=fadeIn&desc=Portefeuille%20multidevise&descAlignY=68" width="100%" alt="E-Wallet"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0EA5E9,100:8B5CF6&height=220&section=header&text=E-WALLET&fontSize=64&fontColor=ffffff&animation=fadeIn&desc=Portefeuille%20multidevise&descAlignY=68" width="100%" alt="E-Wallet"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=8B5CF6&center=true&vCenter=true&width=420&lines=Envoyer+de+l'argent;Convertir+les+devises;Suivre+chaque+transaction;Bienvenue+chez+nous" alt="Bienvenue sur E-Wallet"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=8B5CF6&center=true&vCenter=true&width=420&lines=Envoyer+de+l'argent;Convertir+les+devises;Suivre+chaque+transaction" alt="Envoyer, convertir, suivre"/>
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![JS](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-$\color{#0EA5E9}{\textsf{Envoyer}}$ &nbsp; 💸 &nbsp; $\color{#8B5CF6}{\textsf{Convertir}}$ &nbsp; 💱 &nbsp; $\color{#10B981}{\textsf{Recevoir}}$
-
-<br>
-
-[💳 Projet](#projet) &nbsp;|&nbsp; [⚙️ Fonctionnement](#fonctionnement) &nbsp;|&nbsp; [🌟 Fonctions](#fonctions) &nbsp;|&nbsp; [📅 Calendrier](#calendrier) &nbsp;|&nbsp; [👥 Équipe](#equipe)
 
 </div>
 
-<br>
+<h2>Le projet</h2>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0EA5E9,50:8B5CF6,100:EC4899&height=4" width="100%" alt=""/>
+<p>E-Wallet est un projet créé par les étudiants du <b>Groupe 13</b>, coordonné par <b>Sidje Samuel</b> avec ses camarades <b>Laurent</b>, <b>Smith</b> et les autres membres du groupe, sous la direction du <b>Professeur Kimbi Xaviera</b>. Il est réalisé dans le cadre du cours INF151 (Introduction au génie logiciel) à l'Université de Yaoundé I.</p>
 
-<a id="projet"></a>
+<p>Notre idée part d'un besoin simple : envoyer de l'argent à quelqu'un qui utilise une autre monnaie, et savoir exactement combien on paie et combien l'autre reçoit. L'application que nous développons permettra de le faire entre le franc CFA, le dollar, l'euro et le naira. Il s'agit d'une simulation pédagogique, aucun argent réel n'est utilisé.</p>
 
-# 💳 Le projet
+<h2>Comment ça fonctionne</h2>
 
-E-Wallet est un projet créé par les étudiants du <b>Groupe 13</b> 🎓
-
-Il est coordonné par <b>Sidje Samuel</b> avec ses camarades <b>Laurent</b>, <b>Smith</b> et les autres membres du groupe, sous la direction du <b>Professeur Kimbi Xaviera</b> 👩‍🏫
-
-Il est réalisé dans le cadre du cours <b>INF151</b> (Introduction au génie logiciel) à l'<b>Université de Yaoundé I</b> 🏛️
-
-<br>
-
-# 💡 Notre idée
-
-Envoyer de l'argent à quelqu'un qui utilise <b>une autre monnaie</b>, et savoir exactement <b>combien on paie</b> et <b>combien l'autre reçoit</b> 🤝
-
-<div align="center">
-
-| 🇨🇲 | 🇺🇸 | 🇪🇺 | 🇳🇬 |
-|:-:|:-:|:-:|:-:|
-| <b>Franc CFA</b> | <b>Dollar</b> | <b>Euro</b> | <b>Naira</b> |
-| XAF | USD | EUR | NGN |
-
-</div>
-
-> [!NOTE]
-> Il s'agit d'une <b>simulation pédagogique</b> : aucun argent réel n'est utilisé.
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:EC4899,50:8B5CF6,100:0EA5E9&height=4" width="100%" alt=""/>
-
-<a id="fonctionnement"></a>
-
-# ⚙️ Comment ça fonctionne
-
-🔐 L'utilisateur <b>crée son compte</b> et se connecte.
-
-👛 Il consulte ses <b>soldes</b>.
-
-✍️ Il choisit le <b>destinataire</b>, la <b>devise</b> et le <b>montant</b>.
-
-🧮 L'application affiche un <b>devis</b> : taux, frais et taxe.
-
-✅ Si le solde suffit, le transfert est effectué et le <b>reçu</b> est conservé.
-
-⛔ Sinon, l'opération est refusée et <b>rien n'est débité</b>.
-
-<br>
+<p>L'utilisateur crée son compte, se connecte et consulte ses soldes. Pour envoyer de l'argent, il choisit le destinataire, la devise et le montant. Avant de confirmer, l'application lui montre un devis avec le taux appliqué, les frais et la taxe. Si le solde est suffisant, le transfert est effectué et un reçu est conservé dans l'historique. Sinon, l'opération est refusée et rien n'est débité.</p>
 
 ```mermaid
 flowchart TD
@@ -90,29 +35,48 @@ flowchart TD
     style F fill:#EF4444,color:#fff
 ```
 
-<br>
+<p>Par exemple, pour envoyer 10 000 XAF au taux de 600 XAF pour 1 USD, les frais sont de 350 XAF et la taxe de 67,38 XAF. L'expéditeur paie 10 417,38 XAF et le destinataire reçoit 16,67 USD.</p>
 
-# 🧾 Un exemple
-
-Pour envoyer <b>10 000 XAF</b>, avec <b>1 USD = 600 XAF</b> :
-
-<div align="center">
-
-| 💼 Frais | 🏛️ Taxe | 💳 Total payé | 🎁 Montant reçu |
-|:-:|:-:|:-:|:-:|
-| 350 XAF | 67,38 XAF | <b>10 417,38 XAF</b> | <b>16,67 USD</b> |
-
-</div>
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0EA5E9,50:8B5CF6,100:EC4899&height=4" width="100%" alt=""/>
-
-<a id="fonctions"></a>
-
-# 🌟 Les fonctions prévues
+<h2>Qui utilise l'application</h2>
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center"><h3>👤 Le client</h3>Inscription<br>Soldes par devise<br>Devis et transfert<br>Historique et reçu</td>
-<td width="33%" valign="to
+<td width="33%" valign="top"><h3>Le client</h3>Il gère ses soldes, envoie de l'argent, paie les commerçants et retrouve ses reçus.</td>
+<td width="33%" valign="top"><h3>Le commerçant</h3>Il reçoit des paiements et voit la commission prélevée sur chacun.</td>
+<td width="33%" valign="top"><h3>L'administrateur</h3>Il fixe les taux et les frais, consulte les rapports et peut annuler une transaction.</td>
+</tr>
+</table>
+
+<h2>Sous le capot</h2>
+
+<p>Les pages sont écrites en HTML, CSS et JavaScript. Elles communiquent avec un serveur Java (Spring Boot) qui fait tous les calculs et les vérifications, puis enregistre les données dans PostgreSQL.</p>
+
+<details>
+<summary><b>Organisation du dépôt et méthode de travail</b></summary>
+<br>
+<ul>
+<li><code>backend</code> : le code Java</li>
+<li><code>frontend</code> : les pages web</li>
+<li><code>database</code> : les scripts SQL</li>
+<li><code>docs</code> : la documentation</li>
+</ul>
+<p>Chaque membre travaille sur sa propre branche. Son travail est relu avant de rejoindre <code>develop</code>, et la version finale est placée dans <code>main</code>.</p>
+</details>
+
+<br>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0EA5E9,100:8B5CF6&height=3" width="100%" alt=""/>
+
+<h3>Groupe 13 — Projet 2027</h3>
+
+<img src="https://img.shields.io/badge/Université-Yaoundé_I-0EA5E9?style=flat-square" alt="Université de Yaoundé I"/>
+<img src="https://img.shields.io/badge/Cours-INF151-8B5CF6?style=flat-square" alt="INF151"/>
+<img src="https://img.shields.io/badge/Remise-8_janvier_2027-EC4899?style=flat-square" alt="Remise le 8 janvier 2027"/>
+
+<p><sub>© 2027 Groupe 13. Tous droits réservés.</sub></p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,100:0EA5E9&height=130&section=footer&text=Merci%20de%20votre%20visite&fontSize=24&fontColor=ffffff" width="100%" alt="Merci de votre visite"/>
+
+</div>
