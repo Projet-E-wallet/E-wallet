@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir les pays</title>
+<style>
+  <style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#140f1c;color:#eeeaf4;font-family:system-ui,sans-serif;max-width:430px;min-height:100vh;margin:auto;padding:24px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+  a{display:inline-block;color:#eeeaf4;text-decoration:none;font-weight:600;margin-bottom:8px}
+  header a:last-child{background:#faf9fc;color:#140f1c;padding:14px 28px;border-radius:40px}
+  h1{font-size:30px;margin-bottom:12px}
+  p{color:#c3bbd0;font-weight:600}
+  form{display:grid;gap:12px;margin-top:56px}
+  label{color:#c3bbd0}
+  select,input{width:100%;padding:22px 18px;font-size:17px;color:#eeeaf4;background:#221a2e;border:1px solid #3d3150;border-radius:16px}
+  input{font-size:28px;letter-spacing:12px;text-align:center}
+  button{margin-top:50px;padding:22px;font-size:17px;font-weight:600;color:#fff;background:#5b2d91;border:0;border-radius:50px;cursor:pointer}
+  form:invalid button{background:#2e253b;color:#7d7290}
+</style>
+</style>
+</head>
+<body>
+  <header><a href="register.html">← Retour</a><a href="index.html#aide">Aide</a></header>
+  <h1>C’est parti !</h1>
+  <p>D’où vers où ? Choisissez pour commencer.</p>
+  <form action="code.html">
+    <label for="de">De</label>
+    <select id="de" required>
+      <option value="">Pays d’envoi</option>
+      <option>Cameroun</option><option>France</option><option>Canada</option>
+    </select>
+    <label for="vers">Vers</label>
+    <select id="vers" required>
+      <option value="">Pays de réception</option>
+      <option>Cameroun</option><option>France</option><option>Canada</option>
+    </select>
+    <button>Suivant</button>
+  </form>
+</body>
+</html>

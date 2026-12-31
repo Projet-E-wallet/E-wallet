@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo de profil</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#140f1c;color:#eeeaf4;font-family:system-ui,sans-serif;max-width:430px;min-height:100vh;margin:auto;padding:24px;text-align:center}
+  a{color:#c3bbd0;text-decoration:none;font-weight:600}
+  .retour{display:block;text-align:left;margin-bottom:32px}
+  h1{font-size:30px;margin-bottom:12px}
+  p{color:#c3bbd0}
+  .photo{display:grid;place-items:center;width:180px;height:180px;margin:40px auto;border-radius:50%;background:#221a2e center/cover;border:2px dashed #5b2d91;font-size:56px;cursor:pointer}
+  input{display:block;width:100%;margin-bottom:30px;color:#c3bbd0}
+  button{width:100%;padding:20px;margin-bottom:20px;font-size:17px;font-weight:600;color:#fff;background:#5b2d91;border:0;border-radius:50px;cursor:pointer}
+</style>
+</head>
+<body>
+  <a class="retour" href="code.html">← Retour</a>
+  <h1>Votre photo de profil</h1>
+  <p>Ajoutez une photo pour personnaliser votre compte.</p>
+  <form action="client-dashboard.html">
+    <label class="photo" id="apercu" for="fichier">📷</label>
+    <input type="file" id="fichier" accept="image/*">
+    <button>Continuer</button>
+  </form>
+  <a href="client-dashboard.html">Passer pour l’instant</a>
+
+  <script>
+    const apercu = document.getElementById("apercu");
+    document.getElementById("fichier").onchange = e => {
+      const image = e.target.files[0];
+      if (!image) return;
+      apercu.style.backgroundImage = `url(${URL.createObjectURL(image)})`;
+      apercu.textContent = "";
+    };
+  </script>
+</body>
+</html>
