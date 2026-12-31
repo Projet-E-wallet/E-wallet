@@ -1,31 +1,73 @@
 package cm.blive.wallet.user;
 
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/auth")
 public class AuthController {
 
-    private List<User> users = new ArrayList<>();
-    private Long nextId = 1L;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public User inscrire(String fullName, String email, String passwordHash) {
-        for (User u : users) {
-            if (u.getEmail().equals(email)) {
-                return null;
-            }
-        }
-        User nouveau = new User(nextId, fullName, email, passwordHash, "CLIENT");
-        nextId = nextId + 1;
-        users.add(nouveau);
-        return nouveau;
+    public AuthController(UserRepository userRepository,
+                          PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public User connecter(String email, String passwordHash) {
-        for (User u : users) {
-            if (u.getEmail().equals(email) && u.getPasswordHash().equals(passwordHash)) {
-                return u;
-            }
+    public record RegisterRequest(
+            @NotBlank String fullName,
+            @NotBlank @Email String email,
+            @NotBlank @Size(min = 8) String password,
+            String country) {
+    }
+
+    public record LoginRequest(
+            @NotBlank @Email String email,
+            @NotBlank String password) {
+    }
+
+    public record UserResponse(Long id, String fullName, String email,
+                               String role, String country) {
+        static UserResponse from(User user) {
+            return new UserResponse(user.getId(), user.getFullName(),
+                    user.getEmail(), user.getRole(), user.getCountry());
         }
-        return null;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
+        String email = request.email().trim().toLowerCase();
+        if (userRepository.existsByEmail(email)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Un compte existe deja avec cet email");
+        }
+        User user = new User(request.fullName().trim(), email,
+                passwordEncoder.encode(request.password()), request.country());
+        User saved = userRepository.save(user);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(UserResponse.from(saved));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
+        String email = request.email().trim().toLowerCase();
+        return userRepository.findByEmail(email)
+                .filter(user -> passwordEncoder.matches(
+                        request.password(), user.getPasswordHash()))
+                .<ResponseEntity<?>>map(user -> ResponseEntity.ok(UserResponse.from(user)))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body("Email ou mot de passe incorrect"));
     }
 }
