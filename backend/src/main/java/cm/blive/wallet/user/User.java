@@ -1,20 +1,43 @@
 package cm.blive.wallet.user;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "users")
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
+
+    @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
-    private String role;
+
+    @Column(name = "role", nullable = false)
+    private String role = "CLIENT";
+
+    @Column(name = "country", length = 50)
+    private String country;
 
     public User() {
     }
-    public User (Long id, String fullName, String email, String passwordHash, String role) {
-        this.id = id;
+
+    public User(String fullName, String email, String passwordHash, String country) {
         this.fullName = fullName;
-        this.email = email ;
+        this.email = email;
         this.passwordHash = passwordHash;
-        this.role = role;
+        this.country = country;
     }
 
     public Long getId() {
@@ -33,7 +56,7 @@ public class User {
         this.fullName = fullName;
     }
 
-    public String getEmail () {
+    public String getEmail() {
         return email;
     }
 
@@ -48,10 +71,20 @@ public class User {
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
+
     public String getRole() {
         return role;
     }
+
     public void setRole(String role) {
         this.role = role;
-}
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
 }
