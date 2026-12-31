@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Wallet, tableau de bord</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0b16;color:#eeeaf4;font-family:system-ui,sans-serif;max-width:430px;margin:auto;padding:0 16px 110px;text-align:center}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;background:#0f0b16;display:flex;align-items:center;gap:10px;padding:16px 0;text-align:left}
+  header div{flex:1}
+  small{color:#a99fba}
+  .pilule{background:#faf9fc;color:#140f1c;padding:10px 20px;border-radius:30px;font-weight:600}
+  .carte{background:#1c1527;border-radius:28px;padding:22px 18px;margin-bottom:18px}
+  .profil{display:block;background:#2a2038;border-radius:40px;padding:14px;margin-bottom:22px}
+  h2{font-size:32px;margin:8px 0}
+  .btn{display:block;background:#6b32ab;padding:18px;border-radius:40px;font-weight:600;margin-top:20px}
+  .blanc{background:#faf9fc;color:#140f1c}
+  p{margin:8px 0;color:#c3bbd0}
+  .grand{font-size:56px}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;display:flex;justify-content:space-around;align-items:end;background:#2a2038;padding:10px 4px;font-size:12px}
+  nav span{display:block;font-size:22px}
+  .envoi span{width:54px;height:54px;line-height:54px;margin:-32px auto 4px;background:#6b32ab;border-radius:50%}
+</style>
+</head>
+<body>
+<header>
+  <svg width="46" height="46" viewBox="0 0 48 48" aria-label="Logo E-Wallet">
+    <rect width="48" height="48" rx="14" fill="#6b32ab"/>
+    <path d="M32 14H16v20h16M16 24h12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div><b>Bienvenue !</b><br><small>E-Wallet</small></div>
+  <a class="pilule" href="index.html#aide">Aide</a>
+  <span>🔔</span>
+</header>
+
+<section class="carte">
+  <a class="profil" href="photo.html">👤 <b>Complétez votre profil</b> »</a>
+  <p>📈 Taux de change</p>
+  <h2>1 EUR = 655,957 XAF</h2>
+  <small>Les frais ne sont pas inclus.</small>
+  <a class="btn" href="pays.html">Envoyer de l’argent ➤</a>
+</section>
+
+<div class="grand">🌍</div>
+<p><b>Prêt pour votre premier transfert ?</b></p>
+<p>Vos envois apparaîtront ici.</p>
+
+<section class="carte">
+  <h3>🎉 Invitez un ami</h3>
+  <p>Partagez E-Wallet avec vos proches.</p>
+  <div class="grand">🎁</div>
+  <a class="btn blanc" href="#">Inviter des amis ↗</a>
+</section>
+
+<nav>
+  <a href="#"><span>🏠</span>Accueil</a>
+  <a href="#"><span>🕘</span>Transferts</a>
+  <a class="envoi" href="pays.html"><span>➤</span>Envoyer</a>
+  <a href="#"><span>👥</span>Bénéficiaires</a>
+  <a href="#"><span>▦</span>Plus</a>
+</nav>
+</body>
+</html>
