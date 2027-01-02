@@ -1,5 +1,6 @@
 package cm.blive.wallet.user;
 
+import cm.blive.wallet.wallet.WalletService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -21,11 +22,14 @@ public class AuthController {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final WalletService walletService;
 
     public AuthController(UserRepository userRepository,
-                          PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            WalletService walletService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.walletService = walletService;
     }
 
     public record RegisterRequest(
@@ -41,7 +45,7 @@ public class AuthController {
     }
 
     public record UserResponse(Long id, String fullName, String email,
-                               String role, String country) {
+            String role, String country) {
         static UserResponse from(User user) {
             return new UserResponse(user.getId(), user.getFullName(),
                     user.getEmail(), user.getRole(), user.getCountry());
@@ -58,6 +62,7 @@ public class AuthController {
         User user = new User(request.fullName().trim(), email,
                 passwordEncoder.encode(request.password()), request.country());
         User saved = userRepository.save(user);
+        walletService.createWalletsForUser(saved.getId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(UserResponse.from(saved));
     }
@@ -72,6 +77,7 @@ public class AuthController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                         .body("Email ou mot de passe incorrect"));
     }
+
     @GetMapping("/me")
     public ResponseEntity<?> me(Authentication authentication) {
         return userRepository.findByEmail(authentication.getName())
@@ -79,5 +85,4 @@ public class AuthController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                         .body("Utilisateur introuvable"));
     }
-
 }
