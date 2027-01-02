@@ -1,47 +1,61 @@
 package cm.blive.wallet.wallet;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Service
 public class WalletService {
 
     private static final Set<String> CURRENCIES =
-        Set.of("XAF", "USD", "EUR", "NGN");
+            Set.of("XAF", "USD", "EUR", "NGN");
 
-    private final List<Wallet> wallets = new ArrayList<>();
+    private final WalletRepository walletRepository;
 
+    public WalletService(WalletRepository walletRepository) {
+        this.walletRepository = walletRepository;
+    }
+
+    @Transactional
+    public void createWalletsForUser(Long userId) {
+        for (String currency : CURRENCIES) {
+            if (!walletRepository
+                    .existsByUserIdAndCurrency(userId, currency)) {
+                walletRepository.save(new Wallet(userId, currency));
+            }
+        }
+    }
+
+    @Transactional
     public Wallet find(Long userId, String currency) {
         if (!CURRENCIES.contains(currency)) {
             throw new IllegalArgumentException(
-                "Devise non prise en charge."
+                    "Devise non prise en charge."
             );
         }
 
-        for (Wallet w : wallets) {
-            if (w.getUserId().equals(userId)
-                && w.getCurrency().equals(currency)) {
-                return w;
-            }
-        }
-
-        Wallet wallet = new Wallet(userId, currency);
-        wallets.add(wallet);
-        return wallet;
+        return walletRepository
+                .findByUserIdAndCurrency(userId, currency)
+                .orElseGet(() -> walletRepository.save(
+                        new Wallet(userId, currency)
+                ));
     }
 
+    @Transactional
     public List<Wallet> balances(Long userId) {
-        return wallets.stream()
-            .filter(w -> w.getUserId().equals(userId))
-            .toList();
+        createWalletsForUser(userId);
+        return walletRepository
+                .findByUserIdOrderByCurrencyAsc(userId);
     }
 
+    @Transactional
     public Wallet deposit(
-        Long userId, String currency, BigDecimal amount
+            Long userId, String currency, BigDecimal amount
     ) {
         Wallet wallet = find(userId, currency);
         wallet.credit(amount);
-        return wallet;
+        return walletRepository.save(wallet);
     }
 }
