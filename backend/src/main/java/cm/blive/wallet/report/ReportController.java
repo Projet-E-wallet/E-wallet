@@ -1,5 +1,7 @@
 package cm.blive.wallet.report;
 
+import jakarta.servlet.http.HttpServletRequest;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -23,18 +25,22 @@ public class ReportController {
 
     @GetMapping("/api/transactions")
     public List<ReportService.HistoryLine> historique(
-        @RequestParam("userId") Long userId
+        Principal principal
     ) {
-        return service.history(operations(), userId);
+        return service.history(
+            operations(), userId(principal)
+        );
     }
 
     @GetMapping("/api/transactions/{id}/recu")
     public ReportService.Operation recu(
         @PathVariable("id") Long id,
-        @RequestParam("userId") Long userId
+        Principal principal
     ) {
         try {
-            return service.receipt(operations(), id, userId);
+            return service.receipt(
+                operations(), id, userId(principal)
+            );
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(
                 HttpStatus.NOT_FOUND, e.getMessage(), e
@@ -49,9 +55,24 @@ public class ReportController {
         LocalDate from,
         @RequestParam("to")
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-        LocalDate to
+        LocalDate to,
+        HttpServletRequest request
     ) {
+        if (!request.isUserInRole("ADMIN")) {
+            throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "Reserve a l'administrateur"
+            );
+        }
         return service.report(operations(), from, to);
+    }
+
+    private Long userId(Principal principal) {
+        return jdbcTemplate.queryForObject(
+            "SELECT id FROM users WHERE email = ?",
+            Long.class,
+            principal.getName()
+        );
     }
 
     private List<ReportService.Operation> operations() {
